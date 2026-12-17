@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<!--
+  Сайт АНО «Карусель добра» — центр приёма и раздачи вещей для детей.
+  Один файл, без внешних зависимостей.
+
+  ЧТО НУЖНО ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ (поиск по слову TODO):
+  1. Телефон: +7 (000) 000-00-00
+  2. E-mail: hello@karusel-dobra.ru (заменить на реальный)
+  3. Ссылки Telegram / VK / WhatsApp
+  4. Часы работы пункта приёма
+  5. Банковские реквизиты для пожертвований (в блоке «Поддержать»)
+  6. При желании: добавить фото пункта приёма и команды
+-->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карусель добра — центр приёма и раздачи вещей для детей</title>
+<meta name="description" content="АНО «Карусель добра» — центр приёма и раздачи вещей для детей. Приносим и отдаём детские вещи бесплатно: одежда, обувь, игрушки, книги, коляски. П. Агролес, Новосибирская область.">
+<meta property="og:title" content="Карусель добра — вещи для детей находят новых хозяев">
+<meta property="og:description" content="Принимаем детские вещи в хорошем состоянии и бесплатно передаём их семьям. Каждой вещи — вторая жизнь, каждому ребёнку — забота.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎠</text></svg>">
+<style>
+  :root{
+    --coral:#e8654f;
+    --coral-dark:#d14b36;
+    --teal:#2a9d8f;
+    --teal-dark:#1f7a6f;
+    --yellow:#f4b942;
+    --cream:#fff8ef;
+    --ink:#33302c;
+    --ink-soft:#6b655d;
+    --white:#ffffff;
+    --radius:18px;
+    --shadow:0 6px 24px rgba(51,48,44,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--teal-dark)}
+
+  /* ---------- Шапка ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,248,239,.95);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(51,48,44,.08);
+  }
+  .header-inner{
+    max-width:1080px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo svg{width:40px;height:40px;flex:none}
+  .logo b{font-size:1.15rem;letter-spacing:.2px}
+  .logo span{display:block;font-size:.72rem;color:var(--ink-soft);line-height:1.2}
+  nav.desktop{display:flex;gap:4px}
+  nav.desktop a{
+    text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:600;
+    padding:8px 12px;border-radius:10px;transition:background .15s;
+  }
+  nav.desktop a:hover{background:rgba(42,157,143,.12);color:var(--teal-dark)}
+  .burger{
+    display:none;background:none;border:none;cursor:pointer;padding:8px;
+  }
+  .burger svg{width:28px;height:28px;stroke:var(--ink)}
+  nav.mobile{
+    display:none;flex-direction:column;padding:8px 20px 16px;
+    border-top:1px solid rgba(51,48,44,.08);
+  }
+  nav.mobile a{padding:12px 8px;text-decoration:none;color:var(--ink);font-weight:600;border-radius:10px}
+  nav.mobile a:hover{background:rgba(42,157,143,.12)}
+  nav.mobile.open{display:flex}
+
+  /* ---------- Герой ---------- */
+  .hero{
+    max-width:1080px;margin:0 auto;padding:56px 20px 48px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(42,157,143,.12);color:var(--teal-dark);
+    font-size:.85rem;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.15;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--coral)}
+  .hero p.lead{margin:18px 0 28px;font-size:1.1rem;color:var(--ink-soft);max-width:34em}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:700;
+    padding:14px 26px;border-radius:14px;transition:transform .12s,box-shadow .12s;
+    text-align:center;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 6px 16px rgba(232,101,79,.35)}
+  .btn-primary:hover{background:var(--coral-dark)}
+  .btn-ghost{background:#fff;color:var(--ink);border:2px solid rgba(51,48,44,.14)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .hero-art{display:flex;justify-content:center}
+  .hero-art svg{width:min(340px,80vw);height:auto}
+
+  /* ---------- Секции ---------- */
+  section{padding:64px 20px}
+  .container{max-width:1080px;margin:0 auto}
+  .section-head{text-align:center;max-width:44em;margin:0 auto 40px}
+  h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.3px}
+  .section-head p{color:var(--ink-soft);margin-top:10px}
+  .alt{background:#fff;border-top:1px solid rgba(51,48,44,.06);border-bottom:1px solid rgba(51,48,44,.06)}
+
+  /* Шаги */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{
+    background:var(--cream);border-radius:var(--radius);padding:26px;
+    box-shadow:var(--shadow);position:relative;
+  }
+  .step .num{
+    width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:#fff;font-size:1.1rem;margin-bottom:14px;
+  }
+  .step:nth-child(1) .num{background:var(--coral)}
+  .step:nth-child(2) .num{background:var(--yellow)}
+  .step:nth-child(3) .num{background:var(--teal)}
+  .step h3{margin-bottom:8px;font-size:1.1rem}
+  .step p{color:var(--ink-soft);font-size:.95rem}
+
+  /* Списки что принимаем / не принимаем */
+  .lists{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{
+    background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);
+  }
+  .card h3{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:1.15rem}
+  .card ul{list-style:none}
+  .card li{padding:7px 0 7px 30px;position:relative;color:var(--ink-soft)}
+  .card li::before{position:absolute;left:0;font-size:1.05rem}
+  .yes li::before{content:"✔"}
+  .no li::before{content:"✕"}
+  .yes li::before{color:var(--teal)}
+  .no li::before{color:var(--coral)}
+  .card .note{margin-top:14px;font-size:.88rem;color:var(--ink-soft);background:var(--cream);border-radius:10px;padding:10px 14px}
+
+  /* Как помочь */
+  .help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .help-card{
+    background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+  }
+  .help-card .icon{font-size:2.2rem;margin-bottom:12px}
+  .help-card h3{margin-bottom:8px;font-size:1.1rem}
+  .help-card p{color:var(--ink-soft);font-size:.95rem;flex:1}
+
+  /* Реквизиты */
+  .requisites{
+    margin-top:24px;background:#fff;border:2px dashed rgba(232,101,79,.45);
+    border-radius:var(--radius);padding:24px 28px;
+  }
+  .requisites h3{margin-bottom:10px}
+  .requisites code{
+    display:inline-block;background:var(--cream);padding:2px 8px;border-radius:6px;
+    font-size:.95rem;
+  }
+  .requisites .warn{color:var(--coral-dark);font-weight:700}
+
+  /* О нас */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .about p+p{margin-top:14px}
+  .about .facts{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .facts dt{font-weight:700;font-size:.85rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px;margin-top:14px}
+  .facts dt:first-child{margin-top:0}
+  .facts dd{margin-top:2px}
+
+  /* Контакты */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .contact-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .contact-card h3{margin-bottom:12px}
+  .contact-card p{color:var(--ink-soft)}
+  .contact-card .big{font-size:1.25rem;font-weight:800;color:var(--ink)}
+  .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .socials a{
+    text-decoration:none;font-weight:700;font-size:.9rem;
+    padding:10px 18px;border-radius:12px;background:var(--cream);
+    color:var(--teal-dark);border:1.5px solid rgba(42,157,143,.3);
+    transition:background .15s;
+  }
+  .socials a:hover{background:rgba(42,157,143,.15)}
+
+  /* Подвал */
+  footer{background:var(--ink);color:rgba(255,255,255,.75);padding:36px 20px;font-size:.9rem}
+  .footer-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer a{color:rgba(255,255,255,.9)}
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding:40px 20px;text-align:center}
+    .hero p.lead{margin-inline:auto}
+    .hero-actions{justify-content:center}
+    .steps,.help-grid{grid-template-columns:1fr}
+    .lists,.about,.contact-grid{grid-template-columns:1fr}
+    nav.desktop{display:none}
+    .burger{display:block}
+    section{padding:48px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="Карусель добра — на главную">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Карусель">
+        <path d="M6 26 L32 8 L58 26 Z" fill="#e8654f"/>
+        <rect x="10" y="26" width="4" height="26" rx="2" fill="#d14b36"/>
+        <rect x="30" y="26" width="4" height="30" rx="2" fill="#d14b36"/>
+        <rect x="50" y="26" width="4" height="26" rx="2" fill="#d14b36"/>
+        <circle cx="32" cy="44" r="9" fill="#f4b942"/>
+        <circle cx="32" cy="44" r="5" fill="#fff8ef"/>
+        <rect x="4" y="56" width="56" height="5" rx="2.5" fill="#2a9d8f"/>
+      </svg>
+      <span>
+        <b>Карусель добра</b>
+        <span>вещи для детей — бесплатно</span>
+      </span>
+    </a>
+    <nav class="desktop" aria-label="Основное меню">
+      <a href="#how">Как это работает</a>
+      <a href="#items">Что принимаем</a>
+      <a href="#help">Как помочь</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+  <nav class="mobile" id="mobileNav" aria-label="Мобильное меню">
+    <a href="#how">Как это работает</a>
+    <a href="#items">Что принимаем</a>
+    <a href="#help">Как помочь</a>
+    <a href="#about">О нас</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Герой -->
+  <section class="hero">
+    <div>
+      <span class="badge">🎠 АНО · Центр приёма и раздачи вещей для детей</span>
+      <h1>Каждой вещи — <em>вторая жизнь</em>,<br>каждому ребёнку — забота</h1>
+      <p class="lead">
+        «Карусель добра» принимает детские вещи, игрушки и оборудование в хорошем состоянии
+        и <b>бесплатно</b> передаёт их семьям, которым это нужно. Никаких очередей,
+        никаких условий — просто приходите и берите то, что необходимо вашему ребёнку.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contacts">Принести вещи</a>
+        <a class="btn btn-ghost" href="#help">Поддержать проект</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 300 260">
+        <ellipse cx="150" cy="238" rx="120" ry="12" fill="rgba(42,157,143,.15)"/>
+        <path d="M30 110 L150 40 L270 110 Z" fill="#e8654f"/>
+        <path d="M30 110 L150 40 L270 110 Z" fill="none" stroke="#d14b36" stroke-width="4"/>
+        <rect x="140" y="34" width="20" height="18" rx="6" fill="#f4b942"/>
+        <line x1="60" y1="112" x2="60" y2="210" stroke="#d14b36" stroke-width="7" stroke-linecap="round"/>
+        <line x1="150" y1="112" x2="150" y2="222" stroke="#d14b36" stroke-width="7" stroke-linecap="round"/>
+        <line x1="240" y1="112" x2="240" y2="210" stroke="#d14b36" stroke-width="7" stroke-linecap="round"/>
+        <g>
+          <rect x="80" y="140" width="34" height="46" rx="10" fill="#2a9d8f"/>
+          <rect x="186" y="140" width="34" height="46" rx="10" fill="#f4b942"/>
+          <circle cx="97" cy="128" r="11" fill="#ffd9a0"/>
+          <circle cx="203" cy="128" r="11" fill="#ffd9a0"/>
+        </g>
+        <rect x="24" y="216" width="252" height="12" rx="6" fill="#2a9d8f"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Как это работает -->
+  <section id="how" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как это работает</h2>
+        <p>Простая карусель: одни отдают то, из чего дети выросли, — другие получают это бесплатно.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Вы приносите вещи</h3>
+          <p>Детскую одежду, обувь, игрушки, книги, коляски и другое — в чистом и исправном состоянии. В часы работы пункта приёма или по договорённости.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Мы сортируем</h3>
+          <p>Волонтёры проверяют, приводят в порядок и раскладывают вещи по размерам и категориям, чтобы их было легко найти.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Вещи находят детей</h3>
+          <p>Семьи приходят и свободно выбирают то, что им нужно. Всё — бесплатно и без объяснения причин.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Что принимаем -->
+  <section id="items">
+    <div class="container">
+      <div class="section-head">
+        <h2>Что принимаем</h2>
+        <p>Вещи должны быть чистыми и целыми — то, что вы бы с радостью надели или дали своему ребёнку.</p>
+      </div>
+      <div class="lists">
+        <div class="card">
+          <h3><span aria-hidden="true">🧡</span> С радостью возьмём</h3>
+          <ul class="yes">
+            <li>Одежду и обувь для детей 0–14 лет</li>
+            <li>Игрушки, настольные игры, книги</li>
+            <li>Коляски, автокресла, ходунки, велосипеды</li>
+            <li>Кроватки, манежи, стульчики для кормления</li>
+            <li>Постельное бельё и полотенца</li>
+            <li>Новые средства гигиены и подгузники</li>
+          </ul>
+          <div class="note">Совет: перед сдачей постирайте вещи и застегните молнии — так они быстрее найдут нового хозяина.</div>
+        </div>
+        <div class="card">
+          <h3><span aria-hidden="true">🚫</span> К сожалению, не сможем</h3>
+          <ul class="no">
+            <li>Изношенную, порванную или грязную одежду</li>
+            <li>Сломанные или небезопасные игрушки</li>
+            <li>Нижнее бельё и купальники б/у (новые — принимаем)</li>
+            <li>Лекарства и медицинские препараты</li>
+            <li>Косметику и просроченные товары</li>
+            <li>Взрослую одежду и обувь</li>
+          </ul>
+          <div class="note">Сомневаетесь — просто напишите нам или принесите: разберём вместе.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как помочь -->
+  <section id="help" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как помочь</h2>
+        <p>«Карусель добра» существует благодаря неравнодушным людям. Любая помощь — большое дело.</p>
+      </div>
+      <div class="help-grid">
+        <div class="help-card">
+          <div class="icon" aria-hidden="true">🧸</div>
+          <h3>Передать вещи</h3>
+          <p>Самый простой способ: соберите детские вещи, которые уже не нужны, и принесите в пункт приёма. Каждая вещь получит вторую жизнь.</p>
+          <a class="btn btn-ghost" href="#contacts">Контакты пункта</a>
+        </div>
+        <div class="help-card">
+          <div class="icon" aria-hidden="true">🤝</div>
+          <h3>Стать волонтёром</h3>
+          <p>Помочь сортировать вещи, встречать семьи, развозить посылки или вести наши страницы — всегда нужны руки и время.</p>
+          <a class="btn btn-ghost" href="#contacts">Написать нам</a>
+        </div>
+        <div class="help-card">
+          <div class="icon" aria-hidden="true">💛</div>
+          <h3>Финансовая помощь</h3>
+          <p>Пожертвования идут на аренду, ремонт оборудования, упаковку и самые нужные закупки. Каждый рубль — под отчёт.</p>
+          <a class="btn btn-ghost" href="#requisites">Реквизиты</a>
+        </div>
+      </div>
+
+      <div class="requisites" id="requisites">
+        <h3>Реквизиты для пожертвований <span class="warn">TODO: заполнить</span></h3>
+        <p style="margin-top:8px">
+          Получатель: АНО «Карусель добра»<br>
+          ИНН: <code>5473027713</code> · ОГРН: <code>1265400027419</code><br>
+          Расчётный счёт: <code>TODO</code> · Банк: <code>TODO</code> · БИК: <code>TODO</code><br>
+          Назначение платежа: <code>Добровольное пожертвование</code>
+        </p>
+        <p style="margin-top:12px;font-size:.9rem;color:var(--ink-soft)">
+          Позднее сюда же добавим кнопку оплаты через банковскую СБП или платёжную систему — как только реквизиты будут готовы.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- О нас -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>О нас</h2>
+        <p>Кто мы и почему запустили карусель добра</p>
+      </div>
+      <div class="about">
+        <div>
+          <p>
+            АНО «Карусель добра» — автономная некоммерческая организация, центр приёма
+            и раздачи вещей для детей. Мы появились из простого наблюдения: в каждой семье
+            есть одежда и игрушки, из которых дети выросли, — а рядом есть семьи, которым
+            это прямо сейчас очень нужно.
+          </p>
+          <p>
+            Мы связываем эти две стороны и запускаем карусель: вещи не пылятся в шкафу,
+            а снова служат детям. Всё, что к нам попадает, передаётся семьям бесплатно.
+            Мы не ставим условий и не задаём неудобных вопросов — приходите и берите то,
+            что нужно вашему ребёнку.
+          </p>
+          <p>
+            Организация работает открыто: отчёты о поступлениях и переданных вещах
+            мы публикуем и готовы показать каждому <span style="color:var(--ink-soft)">(TODO: добавить ссылку на отчёты, когда появятся)</span>.
+          </p>
+        </div>
+        <dl class="facts">
+          <dt>Полное наименование</dt>
+          <dd>Автономная некоммерческая организация «Центр приёма и раздачи вещей для детей "Карусель добра"»</dd>
+          <dt>ИНН</dt>
+          <dd>5473027713</dd>
+          <dt>ОГРН</dt>
+          <dd>1265400027419</dd>
+          <dt>Дата регистрации</dt>
+          <dd>12 ноября 2026 года</dd>
+          <dt>Адрес</dt>
+          <dd>633004, Новосибирская область, Искитимский район, п. Агролес, ул. Мичурина, 1А</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Контакты</h2>
+        <p>Приходите, звоните, пишите — мы всегда рады гостям</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>📍 Пункт приёма и раздачи</h3>
+          <p>Новосибирская область, Искитимский район,<br>п. Агролес, ул. Мичурина, 1А</p>
+          <p style="margin-top:10px"><b>Часы работы:</b> <span style="color:var(--coral-dark)">TODO — уточнить</span></p>
+        </div>
+        <div class="contact-card">
+          <h3>📞 Связь с нами</h3>
+          <p class="big"><a href="tel:+70000000000" style="text-decoration:none;color:inherit">+7 (000) 000-00-00 <span style="color:var(--coral-dark);font-size:.8rem">TODO</span></a></p>
+          <p style="margin-top:6px">E-mail: <a href="mailto:hello@karusel-dobra.ru">hello@karusel-dobra.ru</a> <span style="color:var(--coral-dark);font-size:.85rem">TODO</span></p>
+          <div class="socials">
+            <!-- TODO: вставить реальные ссылки -->
+            <a href="#" rel="noopener">Telegram</a>
+            <a href="#" rel="noopener">ВКонтакте</a>
+            <a href="#" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <b style="color:#fff">🎠 Карусель добра</b><br>
+      АНО «Центр приёма и раздачи вещей для детей»<br>
+      п. Агролес, Новосибирская область
+    </div>
+    <div>
+      © 2026 АНО «Карусель добра»<br>
+      ИНН 5473027713 · ОГРН 1265400027419
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  mobileNav.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => mobileNav.classList.remove('open'))
+  );
+</script>
+
+</body>
+</html>
